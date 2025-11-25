@@ -1,0 +1,220 @@
+/* 全体 */
+:root {
+  --bg: #f5f5f5;
+  --card-bg: #ffffff;
+  --border: #dddddd;
+  --text: #222222;
+  --muted-text: #666666;
+  --btn-on: #4caf50;
+  --btn-off: #e0e0e0;
+  --btn-off-text: #333333;
+  --row-complete: #82c982;
+  --row-priority: #fff7c2;
+  --modal-bg: rgba(0, 0, 0, 0.3);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+#app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px;
+}
+
+/* グリッド */
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* 各行が1カード */
+.grid-row {
+  display: grid;
+  grid-template-columns: 36px 36px 36px 36px 1fr; /* 客室名 / 部屋 / 水 / 花 / 備考 */
+  padding: 3px;
+  gap: 4px;
+  background-color: var(--card-bg);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  align-items: stretch;
+}
+
+.grid-row.row-complete {
+  background-color: var(--row-complete);
+}
+
+.grid-row.row-priority:not(.row-complete) {
+  background-color: var(--row-priority);
+}
+
+/* セル共通 */
+
+.cell {
+  font-size: 30px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* 客室名 */
+
+.cell.room-name {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* トグルボタン */
+
+.toggle-btn {
+  width: 100%;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  font-size: 14px;
+  font-weight: 400;
+  transition: background-color 0.12s ease, color 0.12s ease, transform 0.05s ease;
+}
+
+    /* ====== 部屋 ====== */
+    .toggle-btn.room {
+      color: #523500;
+    }
+    .toggle-btn.room.on {
+      background-color: #885b09;
+      color: #ffffff;
+    }
+
+    /* ====== 水 ====== */
+    .toggle-btn.water {
+      color: #0003cc;
+    }
+    .toggle-btn.water.on {
+      background-color: #8482df;
+      color: #ffffff;
+    }
+
+    /* ====== 花 ====== */
+    .toggle-btn.flower {
+      color: #d40075;
+    }
+    .toggle-btn.flower.on {
+      background-color: #f081cb;
+      color: #ffffff;
+    }
+
+
+.toggle-btn:active {
+  transform: scale(0.97);
+}
+
+/* 完了行のボタンは薄くする（ただし操作可能） */
+.grid-row.row-complete .toggle-btn {
+  opacity: 0.3;
+}
+
+/* 備考セル（見た目はセル、挙動はボタン） */
+
+.note-cell {
+  justify-content: flex-start;
+  padding-inline: 8px;
+  font-size: 20px;
+  color: var(--muted-text);
+  border-radius: 4px;
+  border: 1px solid #cccccc;
+  background-color: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.note-cell.has-text {
+  color: rgb(255, 0, 0);
+  border-style: solid;
+}
+
+.note-cell:focus-visible {
+  outline: 2px solid #2196f3;
+  outline-offset: 1px;
+}
+
+/* モーダル */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: var(--modal-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  width: min(90vw, 480px);
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.note-room-name {
+  font-weight: 600;
+  font-size: 36px;
+}
+
+
+#note-text {
+  width: 100%;
+  font-family: inherit;
+  font-size: 20px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  resize: vertical;
+}
+
+.modal-actions {
+  display: block;
+  gap: 8px;
+}
+
+.modal-actions button {
+  display: block;
+  width: 60%;
+  padding: 6px 12px;
+  margin: 6px auto;
+  border-radius: 4px;
+  border: none;
+  font-size: 20px;
+}
+
+#note-cancel {
+  background-color: #eeeeee;
+}
+
+#note-save {
+  background-color: #2196f3;
+  color: #ffffff;
+}

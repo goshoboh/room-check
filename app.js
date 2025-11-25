@@ -149,13 +149,6 @@ function setupModalEvents() {
       closeNoteModal();
     }
   });
-
-  // Escキーで閉じる
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !noteModalEl.classList.contains('hidden')) {
-      closeNoteModal();
-    }
-  });
 }
 
 function openNoteModal(index) {
@@ -172,7 +165,7 @@ function openNoteModal(index) {
   // 少し遅らせてフォーカス
   setTimeout(() => {
     noteTextEl.focus();
-  }, 0);
+  }, 50);
 }
 
 function closeNoteModal() {
@@ -231,3 +224,4 @@ function sendUpdate(rowNumber, field, value) {
       console.error('update network error', err);
     });
 }
+

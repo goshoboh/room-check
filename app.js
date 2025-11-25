@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchAndRender();
 
   // 30秒おきにバックグラウンドリロード
-  // setInterval(fetchAndRender, RELOAD_INTERVAL_MS);
+  setInterval(fetchAndRender, RELOAD_INTERVAL_MS);
 
   setupModalEvents();
 });

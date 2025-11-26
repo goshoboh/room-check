@@ -43,7 +43,7 @@ body {
 /* 各行が1カード */
 .grid-row {
   display: grid;
-  grid-template-columns: 36px 36px 36px 36px 1fr; /* 客室名 / 部屋 / 水 / 花 / 備考 */
+  grid-template-columns: 36px 36px 36px 36px minmax(0, 1fr); /* 客室名 / 部屋 / 水 / 花 / 備考 */
   padding: 3px;
   gap: 4px;
   background-color: var(--card-bg);
@@ -51,6 +51,7 @@ body {
   border: 1px solid var(--border);
   align-items: stretch;
 }
+
 
 .grid-row.row-complete {
   background-color: var(--row-complete);
@@ -78,8 +79,14 @@ body {
   font-weight: 600;
 }
 
-/* トグルボタン */
+/* 空白セル */
+.cell.empty-cell {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
 
+/* トグルボタン */
 .toggle-btn {
   width: 100%;
   padding: 0;

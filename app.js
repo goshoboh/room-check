@@ -30,6 +30,15 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(fetchAndRender, RELOAD_INTERVAL_MS);
 
   setupModalEvents();
+
+   // Service Worker 登録（対応ブラウザのみ）
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker
+      .register('./sw.js')
+      .catch((err) => {
+        console.error('Service Worker registration failed:', err);
+      });
+  }
 });
 
 // ===== データ取得 & 描画 =====
@@ -55,27 +64,54 @@ function renderGrid() {
     rowDiv.className = 'grid-row';
     rowDiv.dataset.index = String(index);
 
-    const allDone = row.room && row.water && row.flower;
+    // 有効なボタンだけで完了判定
+    const flags = [];
+    if (row.room !== null && row.room !== undefined) flags.push(row.room);
+    if (row.water !== null && row.water !== undefined) flags.push(row.water);
+    if (row.flower !== null && row.flower !== undefined) flags.push(row.flower);
+
+    const allDone = flags.length > 0 && flags.every(Boolean);
 
     if (allDone) {
       rowDiv.classList.add('row-complete');
     } else if (row.priority) {
-      // 優先は背景黄色（ただし完了行は緑を優先）
       rowDiv.classList.add('row-priority');
     }
 
-    // 客室名
+    // 1列目: 客室名
     const roomCell = document.createElement('div');
     roomCell.className = 'cell room-name';
     roomCell.textContent = row.roomName || '';
     rowDiv.appendChild(roomCell);
 
-    // ボタン3つ（部屋 / 水 / 花）
-    rowDiv.appendChild(createToggleButton('部', 'room', row.room, index));
-    rowDiv.appendChild(createToggleButton('水', 'water', row.water, index));
-    rowDiv.appendChild(createToggleButton('花', 'flower', row.flower, index));
+    // 2列目: 部屋
+    if (row.room !== null && row.room !== undefined) {
+      rowDiv.appendChild(createToggleButton('部', 'room', !!row.room, index));
+    } else {
+      const empty = document.createElement('div');
+      empty.className = 'cell empty-cell';
+      rowDiv.appendChild(empty);
+    }
 
-    // 備考セル
+    // 3列目: 水
+    if (row.water !== null && row.water !== undefined) {
+      rowDiv.appendChild(createToggleButton('水', 'water', !!row.water, index));
+    } else {
+      const empty = document.createElement('div');
+      empty.className = 'cell empty-cell';
+      rowDiv.appendChild(empty);
+    }
+
+    // 4列目: 花
+    if (row.flower !== null && row.flower !== undefined) {
+      rowDiv.appendChild(createToggleButton('花', 'flower', !!row.flower, index));
+    } else {
+      const empty = document.createElement('div');
+      empty.className = 'cell empty-cell';
+      rowDiv.appendChild(empty);
+    }
+
+    // 5列目: 備考セル（必ず5列目になる）
     const noteCell = document.createElement('div');
     noteCell.className = 'cell note-cell';
     if (row.note && row.note.trim() !== '') {
@@ -105,6 +141,9 @@ function renderGrid() {
     gridEl.appendChild(rowDiv);
   });
 }
+
+
+
 
 function createToggleButton(label, field, isOn, index) {
   const btn = document.createElement('button');
@@ -149,6 +188,13 @@ function setupModalEvents() {
       closeNoteModal();
     }
   });
+
+  // Escキーで閉じる
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !noteModalEl.classList.contains('hidden')) {
+      closeNoteModal();
+    }
+  });
 }
 
 function openNoteModal(index) {
@@ -165,7 +211,7 @@ function openNoteModal(index) {
   // 少し遅らせてフォーカス
   setTimeout(() => {
     noteTextEl.focus();
-  }, 50);
+  }, 0);
 }
 
 function closeNoteModal() {
@@ -224,4 +270,3 @@ function sendUpdate(rowNumber, field, value) {
       console.error('update network error', err);
     });
 }
-

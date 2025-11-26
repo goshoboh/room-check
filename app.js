@@ -31,6 +31,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   setupModalEvents();
 
+  document.getElementById('set-all-flower')
+  .addEventListener('click', setAllFlowerTrue);
+
+
    // Service Worker 登録（対応ブラウザのみ）
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker
@@ -142,6 +146,19 @@ function renderGrid() {
   });
 }
 
+// 花をすべてtrueに
+function setAllFlowerTrue() {
+  // rows をループして、flower が null でない行だけ TRUE に変更
+  rows.forEach(row => {
+    if (row.flower !== null && row.flower !== undefined) {
+      row.flower = true;     // フロント側を即時更新
+      sendUpdate(row.rowNumber, 'flower', true);  // シートに更新
+    }
+  });
+
+  // 画面を再描画
+  renderGrid();
+}
 
 
 

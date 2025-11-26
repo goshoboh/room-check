@@ -225,3 +225,17 @@ body {
   background-color: #2196f3;
   color: #ffffff;
 }
+
+
+/* 花ボタン */
+#set-all-flower {
+  display: block;
+  margin: 10px auto;
+  width: 60%;
+  padding: 10px 16px;
+  font-size: 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: #ff6b81;
+  color: #fff;
+}

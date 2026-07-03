@@ -239,3 +239,21 @@ body {
   background-color: #ff6b81;
   color: #fff;
 }
+
+
+/* リセットボタン */
+#reset-checks {
+  display: block;
+  margin: 8px auto 16px;
+  width: 60%;
+  padding: 10px 16px;
+  font-size: 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: #777777;
+  color: #ffffff;
+}
+
+#reset-checks:active {
+  transform: scale(0.97);
+}

@@ -20,6 +20,7 @@ const noteModalEl = document.getElementById('note-modal');
 const noteTextEl = document.getElementById('note-text');
 const noteCancelBtn = document.getElementById('note-cancel');
 const noteSaveBtn = document.getElementById('note-save');
+const resetChecksBtn = document.getElementById('reset-checks');
 
 // ===== 初期化 =====
 
@@ -33,6 +34,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('set-all-flower')
   .addEventListener('click', setAllFlowerTrue);
+
+  if (resetChecksBtn) {
+    resetChecksBtn.addEventListener('click', onResetClick);
+  }
 
 
    // Service Worker 登録（対応ブラウザのみ）
@@ -160,6 +165,39 @@ function setAllFlowerTrue() {
   renderGrid();
 }
 
+
+
+// チェック状態・備考・優先表示をリセット
+function onResetClick() {
+  const ok = window.confirm('リセットしますか');
+  if (!ok) return;
+
+  const body = new URLSearchParams();
+  body.append('action', 'reset');
+
+  fetch(API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8'
+    },
+    body
+  })
+    .then((res) => res.json())
+    .then((data) => {
+      if (!data || data.success !== true) {
+        console.error('reset error', data);
+        window.alert('リセットに失敗しました。');
+        return;
+      }
+
+      // シートの内容を再取得して画面を最新化
+      fetchAndRender();
+    })
+    .catch((err) => {
+      console.error('reset network error', err);
+      window.alert('通信エラーでリセットに失敗しました。');
+    });
+}
 
 
 function createToggleButton(label, field, isOn, index) {
